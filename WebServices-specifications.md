@@ -1,4 +1,4 @@
 ## WebServices specifications
 
-- Login
-- 
+* Login
+ 
