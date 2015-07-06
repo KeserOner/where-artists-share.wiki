@@ -16,7 +16,7 @@ Docker Machine lets you create Docker hosts on your computer, on cloud providers
 
 * Linux & Max OS X
 
-̀`curl -L https://github.com/docker/machine/releases/download/v0.3.0/docker-machine_darwin-amd64 > /usr/bin/docker-machine`
+`curl -L https://github.com/docker/machine/releases/download/v0.3.0/docker-machine_darwin-amd64 > /usr/bin/docker-machine`
 
 `chmod +x /usr/bin/docker-machine`
 * Windows
@@ -37,8 +37,9 @@ Now, you have to tell Docker to communicate with that VM using:
 ## Clone Repository
 If you have already cloned the repo, go to the next chapter. If not, run these commands:
 
-`cd <path_to_working_dir>
-git clone https://github.com/KeserOner/where-artists-share`
+`cd <path_to_working_dir>`
+
+`git clone https://github.com/KeserOner/where-artists-share`
 
 You can now go on to the next chapter :)
 
