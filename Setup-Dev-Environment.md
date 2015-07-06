@@ -16,9 +16,9 @@ Docker Machine lets you create Docker hosts on your computer, on cloud providers
 
 * Linux & Max OS X
 
-̀`curl -L https://github.com/docker/machine/releases/download/v0.3.0/docker-machine_darwin-amd64 > /usr/bin/docker-machine
+̀`curl -L https://github.com/docker/machine/releases/download/v0.3.0/docker-machine_darwin-amd64 > /usr/bin/docker-machine`
 
-chmod +x /usr/bin/docker-machine`
+`chmod +x /usr/bin/docker-machine`
 * Windows
 
 See the following link for detailed informations: 
@@ -31,6 +31,7 @@ You need to create a local VM that will host your Docker container. To do so, ex
 `docker-machine create --driver virtualbox <VM_name>`
 
 Now, you have to tell Docker to communicate with that VM using:
+
 `eval "$(docker-machine env dev)"`
 
 ## Clone Repository
