@@ -1,8 +1,8 @@
 # Windows
 ## Prerequisites
-*[VitrualBox 4.3.28](http://download.virtualbox.org/virtualbox/4.3.28/VirtualBox-4.3.28-100309-Win.exe)
-*[Git](https://github.com/msysgit/msysgit/releases/download/Git-1.9.5-preview20150319/Git-1.9.5-preview20150319.exe)
-*The sources of the WAS project that has to be Samba shared
+* [VitrualBox 4.3.28](http://download.virtualbox.org/virtualbox/4.3.28/VirtualBox-4.3.28-100309-Win.exe)
+* [Git](https://github.com/msysgit/msysgit/releases/download/Git-1.9.5-preview20150319/Git-1.9.5-preview20150319.exe)
+* The sources of the WAS project that has to be Samba shared
 
 ## Installation guide
 1. Open Git Bash
@@ -12,7 +12,7 @@
 5. `03_share_folder.sh` (You will need the IP address of the created VM)
 6. `04_start_vm.sh <VM_name>`
 
-You're all set ! Now let's build and run the WAS container.
+You're all set ! Now let's build and run the was-container.
 
 ## Build & Run the Container
 Still in Git Bash, build the Container by running this command:
