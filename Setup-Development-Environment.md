@@ -64,18 +64,37 @@ To avoid the need of sudo for further docker commands:
 
 `sudo usermod -aG docker <your_user>` (You might need to log out and log in to make it work)
 
+## Install Docker Compose
+### Prerequisite
+You need the rights to write to the /usr/local/bin to complete the install:
+
+`sudo chown -R thomas /usr/local/bin`
+
+`sudo chmod -R 755 /usr/local/bin`
+
+### Installation
+To install Docker Compose, all you have to do is exec the following commands:
+
+`curl -L https://github.com/docker/compose/releases/download/1.3.1/docker-compose-``uname -s``-``uname -m`` > /usr/local/bin/docker-compose`
+
+`chmod +x /usr/local/bin/docker-compose`
+
 ## Build & Run the Container
-Build the Container by running this command:
+Build & Run the Container by running this command:
 
-`docker build -t was-container <path_to_working_dir>/docker-build/`
+`docker-compose run -d web python manage.py runserver 0.0.0.0:8000`
 
-This will execute all the commands written in the Dockerfile located in the folder <path_to_working_dir>/docker-build/
+If everything is OK, this command should return a result like this:
 
-Now that your container is created, run an image of it:
+> whereartistsshare_application_run_1
 
-`docker run -v <path_to_working_dir>:/where-artists-share -i -t was-container`
+To know the IP Address of this new image:
 
-This will create an image of the was-container and map your working folder located on your Host, to your docker image and log you into it, meaning that your sources are available on your docker image at /where-artists-share.
+`docker inspect $(docker ps -q) | grep IPA`
+
+You can now access to your WAS project by connecting to:
+
+`http://<image_IP_adress>:8000`
 
 # Usefull Docker commands
 * [attach](https://docs.docker.com/reference/commandline/attach/)
@@ -88,3 +107,5 @@ This will create an image of the was-container and map your working folder locat
 * [run](https://docs.docker.com/reference/commandline/run/)
 * [start](https://docs.docker.com/reference/commandline/start/)
 * [stop](https://docs.docker.com/reference/commandline/stop/)
+* Remove all the containers: `docker rm $(docker ps -a -q)`
+* Get IP Address of the newly created image: `docker inspect $(docker ps -q) | grep IPA`
