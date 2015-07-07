@@ -68,7 +68,7 @@ To avoid the need of sudo for further docker commands:
 ### Prerequisite
 You need the rights to write to the /usr/local/bin to complete the install:
 
-`sudo chown -R thomas /usr/local/bin`
+`sudo chown -R <your_user> /usr/local/bin`
 
 `sudo chmod -R 755 /usr/local/bin`
 
