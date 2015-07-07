@@ -36,22 +36,31 @@ From [Docker Documentation](http://docs.docker.com/linux/started/):
 
 >Verify that you have wget installed.
 
->$ which wget
+>`which wget`
+
 >If wget isn’t installed, install it after updating your manager:
 
-> $ sudo apt-get update
-> $ sudo apt-get install wget
+> `sudo apt-get update` 
+
+> `sudo apt-get install wget`
+
 > Get the latest Docker package.
 
-> $ wget -qO- https://get.docker.com/ | sh
-> The system prompts you for your sudo password. Then, it downloads and installs Docker and its dependencies. >Note: If your company is behind a filtering proxy, you may find that the >apt-key >command fails for the Docker repo during installation. To work around this, >add the key directly using the following: > > $ wget -qO- https://get.docker.com/gpg | sudo apt-key add -
+> `wget -qO- https://get.docker.com/ | sh`
+
+> The system prompts you for your sudo password. Then, it downloads and installs Docker and its dependencies.
+
+> Note: If your company is behind a filtering proxy, you may find that the >apt-key >command fails for the Docker repo during installation. To work around this, add the key directly using the following:
+
+> `wget -qO- https://get.docker.com/gpg | sudo apt-key add -`
 
 > Verify docker is installed correctly.
 
-> $ sudo docker run hello-world
+> `sudo docker run hello-world`
+
 > This command downloads a test image and runs it in a container.
 
-To avoid the need of sudo:
+To avoid the need of sudo for further docker commands:
 
 `sudo usermod -aG docker <your_user>` (You might need to log out and log in to make it work)
 
