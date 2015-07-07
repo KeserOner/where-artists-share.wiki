@@ -75,9 +75,8 @@ You need the rights to write to the /usr/local/bin to complete the install:
 ### Installation
 To install Docker Compose, all you have to do is exec the following commands:
 
-    `curl -L https://github.com/docker/compose/releases/download/1.3.1/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose`
-
-`chmod +x /usr/local/bin/docker-compose`
+    curl -L https://github.com/docker/compose/releases/download/1.3.1/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
+    chmod +x /usr/local/bin/docker-compose
 
 ## Build & Run the Container
 Build & Run the Container by running this command:
