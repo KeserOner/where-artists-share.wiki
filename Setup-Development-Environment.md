@@ -81,11 +81,11 @@ To install Docker Compose, all you have to do is exec the following commands:
 ## Build & Run the Container
 Build & Run the Container by running this command:
 
-`docker-compose run -d web python manage.py runserver 0.0.0.0:8000`
+`docker-compose run -d web`
 
 If everything is OK, this command should return a result like this:
 
-> whereartistsshare_application_run_1
+> whereartistsshare_web_run_1
 
 To know the IP Address of this new image:
 
