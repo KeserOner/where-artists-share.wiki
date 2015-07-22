@@ -79,13 +79,17 @@ To install Docker Compose, all you have to do is exec the following commands:
     chmod +x /usr/local/bin/docker-compose
 
 ## Build & Run the Container
-Build & Run the Container by running this command:
+Build & Run the Container by running these commands:
 
-`docker-compose run -d web`
+`cd <path_working_dir>`
+
+`docker-compose build`
+
+`docker-compose up -d`
 
 If everything is OK, this command should return a result like this:
 
-> whereartistsshare_web_run_1
+> Creating whereartistsshare_web_1...
 
 To know the IP Address of this new image:
 
