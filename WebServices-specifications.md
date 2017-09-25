@@ -40,10 +40,10 @@
 * No payload:
 * User session is closed
 
-## Update Artist
+## Get Artist
 * endpoint: ```/artist/'^[A-Za-z0-9 _-]+$'/```
 * HTTP Method: ```GET```
-* On success, artist will be updated and the Payload above will be sent, with updated values.
+* On success, artist catch in regex url attributes will be returned.
     ```
     {
      'id': int # read_only, this will be only returned.
