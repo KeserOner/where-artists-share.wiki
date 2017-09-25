@@ -20,3 +20,62 @@
    ```
 * On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
  
+## Login
+* endpoint: ```/artist/login```
+* HTTP Method: ```POST```
+* Payload:
+    ```
+    {
+      'username': 'string', # can be the username or email. If none match with existing user, throw error
+      'password': 'string' # must be a valid password
+    }
+    ```
+* On success, user will be logged in (django session will be set and next request will be done with an authenticated user). No object are return (```HTTP 204 NO CONTENT```)
+
+* On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
+
+## Logout
+* endpoint: ```/artist/logout```
+* HTTP Method: ```POST```
+* No payload:
+* User session is closed
+
+## Update Artist
+* endpoint: ```/artist/'^[A-Za-z0-9 _-]+$'/```
+* HTTP Method: ```GET```
+* On success, artist will be updated and the Payload above will be sent, with updated values.
+    ```
+    {
+     'id': int # read_only, this will be only returned.
+     'user': 'string', # actually the username
+     'email': 'string',
+     'artist_image': file,
+     'artist_banner': file,
+     'artist_bio': 'string',
+     'artist_signature': 'string',
+     'artists_followed': [int] # represent a list of followed artist ids
+    }
+    ```
+* On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
+
+## Update Artist
+* endpoint: ```/artist/'^[A-Za-z0-9 _-]+$'/```
+* HTTP Method: ```PATCH```
+* Payload:
+    ```
+    {
+     'id': int # read_only, this will be only returned.
+     'user': 'string', # actually the username
+     'email': 'string',
+     'artist_image': file,
+     'artist_banner': file,
+     'artist_bio': 'string',
+     'artist_signature': 'string',
+     'artists_followed': int # represent the followed artist id
+    }
+    ```
+As the method is PATCH, you can either update all fields, or just some of it. 
+
+* On success, artist will be updated and the Payload above will be sent, with updated values.
+
+* On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
