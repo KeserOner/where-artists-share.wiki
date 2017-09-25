@@ -79,3 +79,9 @@ As the method is PATCH, you can either update all fields, or just some of it.
 * On success, artist will be updated and the Payload above will be sent, with updated values.
 
 * On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
+
+## Delete Artist
+* endpoint: ```/artist/'^[A-Za-z0-9 _-]+$'/```
+* HTTP Method: ```DELETE```
+* On success, delete artist catch in regex url.
+* On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
