@@ -85,3 +85,18 @@ As the method is PATCH, you can either update all fields, or just some of it.
 * HTTP Method: ```DELETE```
 * On success, delete artist catch in regex url.
 * On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
+
+## List Artist
+* endpoint: ```/artist/list-artists/```
+* HTTP Method: ```GET```
+* On success, return a list of artist, eg:
+    ```
+     [
+      {'artist_image': None, 'id': 7, 'username': 'KeserTwo'},
+      {'artist_image': None, 'id': 8, 'username': 'KeserThree'},
+      {'artist_image': 'http://localhost:8000/media/artist_image/kaizer_UVt1e9v.jpg',
+       'id': 6,
+       'username': 'KeserOner'}
+     ]
+    ```
+* On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
