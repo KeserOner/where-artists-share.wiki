@@ -67,8 +67,8 @@
      'id': int # read_only, this will be only returned.
      'user': 'string', # actually the username
      'email': 'string',
-     'artist_image': file,
-     'artist_banner': file,
+     'artist_image': 'url',
+     'artist_banner': 'url',
      'artist_bio': 'string',
      'artist_signature': 'string',
      'artists_followed': int # represent the followed artist id
