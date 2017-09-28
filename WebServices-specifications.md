@@ -100,3 +100,67 @@ As the method is PATCH, you can either update all fields, or just some of it.
      ]
     ```
 * On error, error code and message are send in a payload: ```{'error_code': 'error_message'}```
+
+## Create photo
+* endpoint: ```/photo/upload/'^[A-Za-z _-]+'/ # regex correspond to a valid artist username```
+* HTTP Method: ```POST```
+* Payload:
+    ```
+    {
+      'comment': 'string',
+      'picture': file
+    }
+    ```
+* On success, the created photo is returned (201).
+    ``` 
+     {
+      'comment': 'ouais trop ouf',
+      'id': 5,
+      'picture': 'http://localhost:8000/media/art_picture/twesh.jpg'
+     }
+    ```
+* On error, error code and message are sent in a payload: ```{'error_code': 'error_message'}```
+
+## List artist photos
+* endpoint: ```/photo/list/'^[A-Za-z _-]+'/ # regex correspond to a valid artist username```
+* HTTP Method: ```GET```
+* On success, the list of photos is returned.
+    ``` 
+    [
+     {'comment': 'ouais trop ouf',
+      'id': 13,
+      'picture': 'http://localhost:8000/media/art_picture/twesh_wFLNqJu.jpg'},
+     {'comment': 'ouais trop ouf',
+      'id': 9,
+      'picture': 'http://localhost:8000/media/art_picture/twesh_Qs4MjuS.jpg'},
+     {'comment': 'ouais trop ouf',
+      'id': 8,
+      'picture': 'http://localhost:8000/media/art_picture/twesh_c9dQj6T.jpg'},
+     {'comment': 'ouais trop ouf',
+      'id': 6,
+      'picture': 'http://localhost:8000/media/art_picture/twesh_OogCmJ5.jpg'},
+     {'comment': 'ouais trop ouf',
+      'id': 5,
+      'picture': 'http://localhost:8000/media/art_picture/twesh.jpg'}
+    ]
+    ```  
+* On error, error code and message are sent in a payload: ```{'error_code': 'error_message'}```
+
+## Get photo
+* endpoint: ```/photo/'\d+'/ # regex correspond to a valid photo id```
+* HTTP Method: ```GET```
+* On success, the photo is returned. eg: `/photo/5/`
+    ``` 
+     {
+      'comment': 'ouais trop ouf',
+      'id': 5,
+      'picture': 'http://localhost:8000/media/art_picture/twesh.jpg'
+     }
+    ```  
+* On error, error code and message are sent in a payload: ```{'error_code': 'error_message'}```
+
+## Delete photo
+* endpoint: ```/photo/'\d+'/ # regex correspond to a valid photo id```
+* HTTP Method: ```DELETE```
+* On success, the photo is deleted. No object returned (204)
+* On error, error code and message are sent in a payload: ```{'error_code': 'error_message'}```
